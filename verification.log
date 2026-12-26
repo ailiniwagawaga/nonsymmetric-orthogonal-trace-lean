@@ -1,0 +1,208 @@
+Local build on 2026-12-27. Prebuilt Mathlib dependencies. Project output directory initially empty.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceCut.lean SHA256 a37a6ba712517791d67b181c8061d4a4a4af613d44e680edd61bd01d66a12c14
+
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceRange.lean SHA256 9c942bc68b5f46539829149a7c4a1c5ca7bf8716bf6ed1ee68268ecdce7fdf2f
+'TraceRange.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceAverage.lean SHA256 89c250c401e41cb67f24d0eee3bdd68d3f11454ed4b9325c1f69055be96240b7
+'TraceAverage.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.linear_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceOriginal.lean SHA256 f65640bf5750aba6e2e54a66fb741845e7b493a67abc7d1796c5b76068d968ad
+'TraceOriginal.lip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.frobenius_lip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.quarter_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.sign_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.decision_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.optimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.integer_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceFinalCut.lean SHA256 d0fb91e5057661fc7a960147ff7585bab0ff213ab6f0b2abcd74d080f7383ede
+'TraceFinalCut.signs_maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.selected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.selected_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.shifted_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.uniform_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceSpectral.lean SHA256 adef3b0c9fc0b96ea84401d18eb5473b70d30b66216e5beb63718734c7e7c839
+'TraceSpectral.perm_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.perm_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.procrustes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.spectral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceFour.lean SHA256 0bb360837b68bb06be969a7ff8b593a4761886ac86aaab7090618112aa71edbc
+'TraceFour.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.exact_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceLift.lean SHA256 f10835266d07768fb7accdc357cf78d3e8e57174879d7960c844b1a76325912d
+'TraceLift.gram_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.psd_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.factorization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.vectorized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.objective_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.values_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.rank_one_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.trace_lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.four_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.sharp_sdp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceAlgorithm.lean SHA256 8e2eb4353ff5fb8525b8a4d2548f44d041c07041a57f0e68790db7e6e3736b69
+'TraceAlgorithm.split_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.from_three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.sign_table_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.conditional_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TracePaper.lean SHA256 304105259e5134ed54cee4d01cb5686b75df57294dee0b6e3e7028a22b2001f7
+'TracePaper.sdp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.benchmarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.fit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceShift.lean SHA256 64f39c27dea61fbbc79d06b4e204ea6f9efdf9ecdf16bc2864a7c9236889daa6
+'TraceShift.translate_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.translated_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.no_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.on_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.on_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceNested.lean SHA256 3e76edefcd15b5f074253ff519ecdae548c4655d66397481ee88fd8061075000
+'TraceNested.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNested.sharp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TraceConsequences.lean SHA256 47988b00f59fb78a67ce6958309abdf0c0b892139c7c0f900ab32bf2cdaefeb2
+'TraceConsequences.graph_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.gap_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.near_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+CheckAll.lean SHA256 bd5748842846b13074def65a6461b4a05d391860681f92e2093474cc71e000ec
+'TraceAlgorithm.split_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.from_three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.sign_table_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAlgorithm.conditional_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.linear_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceAverage.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.graph_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.gap_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.near_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceConsequences.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.signs_maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.selected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.selected_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.shifted_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFinalCut.uniform_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.exact_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceFour.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.gram_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.psd_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.factorization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.vectorized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.objective_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.values_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.rank_one_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.trace_lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.four_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLift.sharp_sdp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNested.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceNested.sharp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.lip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.frobenius_lip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.quarter_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.sign_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.decision_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.optimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.integer_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceOriginal.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.sdp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.benchmarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TracePaper.fit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRange.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.translate_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.translated_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.no_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.on_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.on_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceShift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.perm_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.perm_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.procrustes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceSpectral.spectral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

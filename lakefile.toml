@@ -1,0 +1,46 @@
+name = "TraceVerification"
+defaultTargets = ["TraceCut", "TraceRange", "TraceAverage", "TraceOriginal", "TraceFour", "TraceLift", "TraceSpectral", "TraceAlgorithm", "TracePaper", "TraceShift", "TraceFinalCut", "TraceNested", "TraceConsequences"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TraceCut"
+
+[[lean_lib]]
+name = "TraceRange"
+
+[[lean_lib]]
+name = "TraceAverage"
+
+[[lean_lib]]
+name = "TraceOriginal"
+
+[[lean_lib]]
+name = "TraceFour"
+
+[[lean_lib]]
+name = "TraceLift"
+
+[[lean_lib]]
+name = "TraceSpectral"
+
+[[lean_lib]]
+name = "TraceAlgorithm"
+
+[[lean_lib]]
+name = "TracePaper"
+
+[[lean_lib]]
+name = "TraceShift"
+
+[[lean_lib]]
+name = "TraceFinalCut"
+
+[[lean_lib]]
+name = "TraceNested"
+
+[[lean_lib]]
+name = "TraceConsequences"
