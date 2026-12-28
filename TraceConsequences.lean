@@ -14,7 +14,7 @@ namespace TraceConsequences
     the positive integer multiplier. -/
 theorem additive (yes : Prop) (p τ δ z : ℝ) (a : ℕ)
     (hδ : 0 < δ) (ha : δ ≤ (a : ℝ))
-    (left : yes → τ + 2 ≤ p) (right : ¬yes → p ≤ τ - 7/4)
+    (left : yes → τ + 2 ≤ p) (right : ¬yes → p < τ - 1)
     (err : |z - a*p| ≤ δ) : yes ↔ (a : ℝ)*τ ≤ z := by
   have hp : (0 : ℝ) < a := lt_of_lt_of_le hδ ha
   obtain ⟨hl, hr⟩ := abs_le.mp err
@@ -23,7 +23,7 @@ theorem additive (yes : Prop) (p τ δ z : ℝ) (a : ℕ)
     linarith only [mul_le_mul_of_nonneg_left (left h) hp.le, hl, ha, hp]
   · intro h
     by_contra hn
-    linarith only [mul_le_mul_of_nonneg_left (right hn) hp.le, hr, ha, hp,h]
+    linarith only [mul_lt_mul_of_pos_left (right hn) hp, hr, ha, hp,h]
 
 /-- Equation (38). q is the value for f and z the value for -f. -/
 theorem gaps (l p L U q z : ℝ) (hl : L ≤ l) (hu : p ≤ U)

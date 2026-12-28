@@ -57,10 +57,11 @@ import TraceConsequences
 #print axioms TraceOriginal.lip_sq
 #print axioms TraceOriginal.frobenius_lip_sq
 #print axioms TraceOriginal.distance_bound
-#print axioms TraceOriginal.quarter_rounding
+#print axioms TraceOriginal.rounding_bound
 #print axioms TraceOriginal.sign_score
 #print axioms TraceOriginal.decision_gap
 #print axioms TraceOriginal.optimal_gap
+#print axioms TraceOriginal.floor_recovery
 #print axioms TraceOriginal.integer_bounds
 #print axioms TraceOriginal.threshold_bound
 #print axioms TraceOriginal.integer_decision

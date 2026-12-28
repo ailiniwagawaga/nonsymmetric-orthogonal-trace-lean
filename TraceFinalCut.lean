@@ -45,7 +45,7 @@ theorem selected_gap (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     ((∃ s, k ≤ cutSize e s) → ∃ X, selectable r e X ∧
       (threshold r e k : ℝ) + 2 ≤ val r e X) ∧
     ((∀ s, cutSize e s < k) → ∀ X, selectable r e X →
-      val r e X < (threshold r e k : ℝ) - 7/4) := by
+      val r e X < (threshold r e k : ℝ) - 1) := by
   rw [cast_threshold]
   constructor
   · rintro ⟨s,h⟩
@@ -63,7 +63,7 @@ theorem selected_decision (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     (∃ s, k ≤ cutSize e s) ↔
       ∃ X, selectable r e X ∧
         (threshold r e k : ℝ) ≤
-          trace ((Matrix.of fun i j => (entry (16*(n : ℤ)^4) r e i j : ℝ)) * X *
+          trace ((Matrix.of fun i j => (entry ((4 * (n : ℤ)^4 + 1)) r e i j : ℝ)) * X *
             (Matrix.of fun i j => (entry 1 r (@full n) i j : ℝ)) * Xᵀ) := by
   constructor
   · intro h

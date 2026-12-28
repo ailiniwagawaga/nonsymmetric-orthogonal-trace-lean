@@ -2,11 +2,12 @@ module
 /-
 The two distinct coefficient matrices of the original Max-Cut reduction.
 The upper-triangular orientation stores each undirected edge exactly once.
-The nonnegative integer offset is zero in the theorem and n in the corollary.
+The offset is zero in the main reduction and a multiple of n in Corollary 3.3.
 This file proves the numerical and decision statements, not the bit-operation
 count or the external NP-hardness theorem for Max-Cut.
 -/
 public import TraceCut
+public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
@@ -156,11 +157,22 @@ theorem frobenius_lip_sq (S T X Y : Mat ι) (hx : Xᵀ * X = 1) (hy : Yᵀ * Y =
 #print axioms frobenius_lip_sq
 
 
-/-- Complete the square after the squared Lipschitz estimate. -/
+/-- A uniform bound is needed before taking the supremum of the feasible scores. -/
+lemma quadratic_gain (u d2 t a : ℝ) (ht : 0 < t) (ha : 0 < a)
+    (hu : u^2 ≤ t * d2) :
+    u ≤ a * d2 / 4 + t / a := by
+  suffices u - a * d2 / 4 ≤ t / a by linarith only [this]
+  apply (le_div_iff₀ ha).2
+  by_contra! h
+  nlinarith only [mul_lt_mul_of_pos_left h ht, mul_le_mul_of_nonneg_left hu (sq_nonneg a),
+    sq_nonneg (a*u - 2*t)]
+
+/-- Complete the square for M = 4n^4 + 1. -/
 lemma gain [Nonempty ι] (S T X Y : Mat ι) (hx : Xᵀ * X = 1) (hy : Yᵀ * Y = 1)
     (hs : frobSq S < (Fintype.card ι : ℝ)^2)
     (ht : frobSq T < (Fintype.card ι : ℝ)^2) :
-    F S T X - F S T Y < 4*(Fintype.card ι : ℝ)^4 * frobSq (X-Y) + 1/4 := by
+    F S T X - F S T Y ≤ (4*(Fintype.card ι : ℝ)^4 + 1) * frobSq (X-Y) / 4 +
+      (4*(Fintype.card ι : ℝ)^4) / (4*(Fintype.card ι : ℝ)^4 + 1) := by
   let n : ℝ := Fintype.card ι
   have hn : 0 < n := by unfold n; exact_mod_cast Fintype.card_pos
   have hp (R : Mat ι) : 0 ≤ frobSq R := by
@@ -175,16 +187,8 @@ lemma gain [Nonempty ι] (S T X Y : Mat ι) (hx : Xᵀ * X = 1) (hy : Yᵀ * Y =
   let d2 := frobSq (X-Y)
   have h0 : 0 ≤ d2 := hp _
   have hu : u^2 ≤ 4 * frobSq S * frobSq T * d2 := frobenius_lip_sq _ _ _ _ hx hy
-  change u < 4*n^4*d2 + 1/4
-  rcases eq_or_lt_of_le h0 with h | h
-  · rw [← h] at hu ⊢
-    nlinarith only [hu]
-  · have hlt : u^2 < 4*n^4*d2 := by
-      linarith only [hu,mul_lt_mul_of_pos_right hb h]
-    by_contra! bad
-    have hsquare := pow_le_pow_left₀ (show 0 ≤ 4*n^4*d2 + 1/4 by positivity) bad 2
-    nlinarith only [hsquare,hlt,sq_nonneg (4*n^4*d2 - 1/4)]
-
+  apply quadratic_gain u d2 (4*n^4) (4*n^4+1) (by positivity) (by positivity)
+  linarith only [hu,mul_le_mul_of_nonneg_right hb.le h0]
 
 variable {n : ℕ}
 
@@ -194,7 +198,11 @@ def full (i j : Fin n) : Bool := decide (i < j)
 
 def S (e : Graph n) : Mat (Fin n) := Matrix.of (skew e)
 def T (n : ℕ) : Mat (Fin n) := S (@full n)
-def M (n : ℕ) : ℝ := 16 * (n : ℝ)^4
+def M (n : ℕ) : ℝ := 4 * (n : ℝ)^4 + 1
+def gainBound (n : ℕ) : ℝ := (4 * (n : ℝ)^4) / M n
+lemma gainBound_lt_one (n : ℕ) : gainBound n < 1 := by
+  unfold gainBound M
+  exact (div_lt_one (by positivity)).mpr (by linarith)
 def d (r : ℕ) (i : Fin n) : ℝ := (r : ℝ) + i.val + 1
 def D (n r : ℕ) : Mat (Fin n) := diagonal (@d n r)
 
@@ -218,9 +226,9 @@ lemma decompose (r : ℕ) (e : Graph n) (X : Mat (Fin n)) :
   rw [val, A, B, T, split _ _ _ _ _ hm hd (skewT e) (skewT full)]
   simp only [F, smul_mul_assoc, trace_smul, smul_eq_mul]
 
-theorem quarter_rounding [NeZero n] (r : ℕ) (e : Graph n) (X : Mat (Fin n))
+theorem rounding_bound [NeZero n] (r : ℕ) (e : Graph n) (X : Mat (Fin n))
     (hx : Xᵀ * X = 1) :
-    val r e X < val r e (Q (roundBits X)) + 1/4 := by
+    val r e X ≤ val r e (Q (roundBits X)) + gainBound n := by
   let Y := Q (roundBits X)
   have hy : Yᵀ * Y = 1 := Q_orth _
   have g := gain (S e) (T n) X Y hx hy (skew_small e) (skew_small full)
@@ -233,8 +241,9 @@ theorem quarter_rounding [NeZero n] (r : ℕ) (e : Graph n) (X : Mat (Fin n))
   have hl : frobSq (X-Y) / 4 ≤ F (D n r) (D n r) Y - F (D n r) (D n r) X := by
     linarith only [h,he]
   have hm := mul_le_mul_of_nonneg_left hl (show 0 ≤ M n by unfold M; positivity)
-  change val r e X < val r e Y + 1/4
+  change val r e X ≤ val r e Y + gainBound n
   rw [decompose, decompose]
+  unfold gainBound
   unfold M at hm ⊢
   linarith only [g,hm]
 
@@ -299,12 +308,12 @@ theorem sign_score (r : ℕ) (e : Graph n) (hu : upper e) (s : Fin n → Bool) :
 variable [NeZero n]
 
 /-- Any sign pattern providing k crossing edges gives a YES witness.
-Every orthogonal point on a NO instance lies at least 15/4 below the YES
+Every orthogonal point on a NO instance lies more than three units below the YES
 threshold. No appeal to existence of an orthogonal optimizer is needed. -/
 theorem decision_gap (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     ((∃ s, k ≤ cutSize e s) → ∃ X : Mat (Fin n), Xᵀ * X = 1 ∧ level r e k ≤ val r e X) ∧
     ((∀ s, cutSize e s < k) → ∀ X : Mat (Fin n), Xᵀ * X = 1 →
-      val r e X < level r e k - 15/4) := by
+      val r e X < level r e k - 3) := by
   constructor
   · rintro ⟨s,h⟩
     refine ⟨Q s, Q_orth _, ?_⟩
@@ -313,12 +322,12 @@ theorem decision_gap (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     unfold level
     linarith only [hc]
   · intro h X hx
-    have hr := quarter_rounding r e X hx
+    have hr := rounding_bound r e X hx
     rw [sign_score r e hu] at hr
     have hc : (cutSize e (roundBits X) : ℝ) + 1 ≤ k := by
       exact_mod_cast Nat.succ_le_of_lt (h _)
     unfold level at hr ⊢
-    linarith only [hc,hr]
+    linarith only [hc,hr,gainBound_lt_one n]
 
 theorem decision (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     (∃ s, k ≤ cutSize e s) ↔
@@ -339,22 +348,25 @@ def opt (r : ℕ) (e : Graph n) : ℝ :=
 
 theorem optimal_gap (r : ℕ) (e : Graph n) (hu : upper e) :
     ∃ s, (∀ t, cutSize e t ≤ cutSize e s) ∧
-      level r e (cutSize e s) ≤ opt r e ∧ opt r e ≤ level r e (cutSize e s) + 1/4 := by
+      level r e (cutSize e s) ≤ opt r e ∧ opt r e < level r e (cutSize e s) + 1 := by
   obtain ⟨s, _, hb⟩ := exists_max_image univ (cutSize e) univ_nonempty
   have best (t) := hb t (mem_univ _)
   let V := level r e (cutSize e s)
   let L : Set ℝ := {z : ℝ | ∃ X : Mat (Fin n), Xᵀ * X = 1 ∧ z = val r e X}
   have hv : V ∈ L := ⟨Q s, Q_orth s, (sign_score r e hu s).symm⟩
-  have h : ∀ z ∈ L, z ≤ V + 1/4 := by
+  have h : ∀ z ∈ L, z ≤ V + gainBound n := by
     rintro _ ⟨X,hx,rfl⟩
-    have hr := quarter_rounding r e X hx
+    have hr := rounding_bound r e X hx
     rw [sign_score r e hu] at hr
     have hs : (cutSize e (roundBits X) : ℝ) ≤ cutSize e s := by
       exact_mod_cast best (roundBits X)
     unfold V
     unfold level at hr ⊢
     linarith only [hr,hs]
-  exact ⟨s,best,le_csSup ⟨_,h⟩ hv,csSup_le ⟨_,hv⟩ h⟩
+  have hub : opt r e ≤ V + gainBound n := csSup_le ⟨_,hv⟩ h
+  exact ⟨s,best,le_csSup ⟨_,h⟩ hv,lt_of_le_of_lt hub (by
+    change V + gainBound n < V + 1
+    linarith only [gainBound_lt_one n])⟩
 
 
 /-- Integer data for the two matrices and the decision threshold. -/
@@ -363,12 +375,12 @@ def entry (m : ℤ) (r : ℕ) (e : Graph n) (i j : Fin n) : ℤ :=
   else (if e i j then 1 else 0) - (if e j i then 1 else 0)
 
 def threshold (r : ℕ) (e : Graph n) (k : ℕ) : ℤ :=
-  16 * (n : ℤ)^4 * (∑ i : Fin n, ((r : ℤ) + i.val + 1)^2)
+  (4 * (n : ℤ)^4 + 1) * (∑ i : Fin n, ((r : ℤ) + i.val + 1)^2)
     - 2 * (edges e : ℤ) + 4 * (k : ℤ) - 2
 
 omit [NeZero n] in
 lemma cast_A (r : ℕ) (e : Graph n) :
-    (Matrix.of fun i j => (entry (16 * (n : ℤ)^4) r e i j : ℝ)) = A r e := by
+    (Matrix.of fun i j => (entry ((4 * (n : ℤ)^4 + 1)) r e i j : ℝ)) = A r e := by
   ext i j
   by_cases h : i = j
   · subst j
@@ -397,6 +409,19 @@ lemma cast_threshold (r : ℕ) (e : Graph n) (k : ℕ) :
   rfl
 
 
+/-- Rounding down the continuous optimum recovers the discrete maximum exactly.
+The integer level of a maximum cut is its decision threshold plus two. -/
+theorem floor_recovery (r : ℕ) (e : Graph n) (hu : upper e) :
+    ∃ s, (∀ t, cutSize e t ≤ cutSize e s) ∧
+      ⌊opt r e⌋ = threshold r e (cutSize e s) + 2 := by
+  obtain ⟨s,hs,hlo,hhi⟩ := optimal_gap r e hu
+  refine ⟨s,hs,Int.floor_eq_iff.mpr ?_⟩
+  have hcast : ((threshold r e (cutSize e s) + 2 : ℤ) : ℝ) = level r e (cutSize e s) := by
+    rw [Int.cast_add,cast_threshold]
+    norm_num
+  rw [hcast]
+  exact ⟨hlo,hhi⟩
+
 omit [NeZero n] in
 lemma entry_bound {m : ℤ} (hm : 1 ≤ m) (r : ℕ) (e : Graph n) (i j : Fin n) :
     |entry m r e i j| ≤ m * ((r : ℤ) + n) := by
@@ -413,16 +438,16 @@ lemma entry_bound {m : ℤ} (hm : 1 ≤ m) (r : ℕ) (e : Graph n) (i j : Fin n)
       norm_num [entry,hij,h1,h2] <;> linarith
 
 theorem integer_bounds (r : ℕ) (e : Graph n) (i j : Fin n) :
-    |entry (16*(n : ℤ)^4) r e i j| ≤ 16*(n : ℤ)^4*((r : ℤ)+n) ∧
+    |entry ((4 * (n : ℤ)^4 + 1)) r e i j| ≤ (4 * (n : ℤ)^4 + 1)*((r : ℤ)+n) ∧
     |entry 1 r (@full n) i j| ≤ (r : ℤ)+n := by
   have hn : (1 : ℤ) ≤ n := by exact_mod_cast Nat.succ_le_of_lt (NeZero.pos n)
   have h4 : 1 ≤ (n : ℤ)^4 := one_le_pow₀ hn
-  have hm : 1 ≤ 16*(n : ℤ)^4 := by linarith only [h4]
+  have hm : 1 ≤ (4 * (n : ℤ)^4 + 1) := by linarith only [h4]
   exact ⟨entry_bound hm r e i j, by simpa using entry_bound (m:=1) le_rfl r (@full n) i j⟩
 
 omit [NeZero n] in
 theorem threshold_bound (r : ℕ) (e : Graph n) (k : ℕ) (hk : k ≤ edges e) :
-    |threshold r e k| ≤ 16*(n : ℤ)^5*((r : ℤ) + n)^2 + 2*(n : ℤ)^2 + 2 := by
+    |threshold r e k| ≤ (4 * (n : ℤ)^4 + 1) * (n : ℤ)*((r : ℤ) + n)^2 + 2*(n : ℤ)^2 + 2 := by
   have he : edges e ≤ n^2 := by
     unfold edges
     calc
@@ -430,12 +455,12 @@ theorem threshold_bound (r : ℕ) (e : Graph n) (k : ℕ) (hk : k ≤ edges e) :
         sum_le_sum fun i _ => sum_le_sum fun j _ => by cases e i j <;> decide
       _ = _ := by simp [sq]
   have he' : (edges e : ℤ) ≤ (n : ℤ)^2 := by exact_mod_cast he
-  have hp : 0 ≤ 16 * (n : ℤ)^4 * ∑ i : Fin n, ((r : ℤ) + i.val + 1)^2 :=
+  have hp : 0 ≤ (4 * (n : ℤ)^4 + 1) * ∑ i : Fin n, ((r : ℤ) + i.val + 1)^2 :=
     mul_nonneg (by positivity) (sum_nonneg fun _ _ => sq_nonneg _)
-  have hs : 16 * (n : ℤ)^4 * (∑ i : Fin n, ((r : ℤ) + i.val + 1)^2) ≤
-      16*(n : ℤ)^5*((r : ℤ)+n)^2 := by
+  have hs : (4 * (n : ℤ)^4 + 1) * (∑ i : Fin n, ((r : ℤ) + i.val + 1)^2) ≤
+      (4 * (n : ℤ)^4 + 1) * (n : ℤ)*((r : ℤ)+n)^2 := by
     calc
-      _ ≤ 16 * (n : ℤ)^4 * (∑ _i : Fin n, ((r : ℤ) + n)^2) := by
+      _ ≤ (4 * (n : ℤ)^4 + 1) * (∑ _i : Fin n, ((r : ℤ) + n)^2) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         apply sum_le_sum
         intro i _
@@ -451,16 +476,17 @@ theorem integer_decision (r : ℕ) (e : Graph n) (hu : upper e) (k : ℕ) :
     (∃ s, k ≤ cutSize e s) ↔
       ∃ X : Mat (Fin n), Xᵀ * X = 1 ∧
       (threshold r e k : ℝ) ≤
-        trace ((Matrix.of fun i j => (entry (16*(n : ℤ)^4) r e i j : ℝ)) * X *
+        trace ((Matrix.of fun i j => (entry ((4 * (n : ℤ)^4 + 1)) r e i j : ℝ)) * X *
           (Matrix.of fun i j => (entry 1 r (@full n) i j : ℝ)) * Xᵀ) := by
   rw [cast_A, cast_B, cast_threshold]
   exact decision r e hu k
 
 #print axioms distance_bound
-#print axioms quarter_rounding
+#print axioms rounding_bound
 #print axioms sign_score
 #print axioms decision_gap
 #print axioms optimal_gap
+#print axioms floor_recovery
 #print axioms integer_bounds
 #print axioms threshold_bound
 #print axioms integer_decision

@@ -87,12 +87,12 @@ lemma normal : normalized Z := by
 open TraceOriginal in
 lemma score3 (x y z : ℝ) :
     objective TraceShift.A TraceShift.B (diag3 x y z) =
-      1296*(x^2+4*y^2+9*z^2)-2*(x*y+x*z+y*z) := by
+      325*(x^2+4*y^2+9*z^2)-2*(x*y+x*z+y*z) := by
   norm_num [objective,TraceShift.A,TraceShift.B,TraceOriginal.A,TraceOriginal.B,graph,M,D,d,S,T,full,TraceCut.skew,
     Matrix.trace,diag_apply,Matrix.mul_apply,Matrix.diagonal_apply,diag3,Fin.sum_univ_three]
   ring
 
-theorem witness : (18147:ℝ) ∈ values A B := by
+theorem witness : (4553:ℝ) ∈ values A B := by
   refine (values_iff _ _ _).mpr ⟨6,Z,normal,?_⟩
   norm_num [Z, Fin.sum_univ_succ,score3]
 
@@ -103,13 +103,13 @@ lemma cut_le (s : F3 → Bool) : TraceCut.cutSize graph s ≤ 2 := by
   cases h : s 0 <;> cases h' : s 1 <;> cases h'' : s 2 <;>
     norm_num [h,h',h'']
 
-lemma level3 (r : ℕ) : TraceOriginal.level 0 graph r = 18138+4*(r:ℝ) := by
+lemma level3 (r : ℕ) : TraceOriginal.level 0 graph r = 4544+4*(r:ℝ) := by
   have eg : TraceCut.edges graph = 3 := by decide
   norm_num [eg,TraceOriginal.level,TraceOriginal.M,TraceOriginal.D,TraceOriginal.d,
      Matrix.trace,diag_apply,sq,
      Matrix.mul_apply,Matrix.diagonal_apply,Fin.sum_univ_three]
 
-lemma upper : P ≤ 18146+1/4 := by
+lemma upper : P < 4553 := by
   obtain ⟨s,_,_,h⟩ := TraceOriginal.optimal_gap 0 graph hu
   rw [level3] at h
   have k : (TraceCut.cutSize graph s:ℝ) ≤ 2 := by exact_mod_cast cut_le s
@@ -145,22 +145,30 @@ theorem translate_opt (A B : Sq ι) (c : ℝ) :
 def perturbed (t : ℝ) := shift A ((t-P)/6)
 
 theorem translated_gap (t : ℝ) :
-    sSup (ordinary (perturbed t) B) = t ∧ t + 3/4 ≤ sSup (values (perturbed t) B) := by
+    sSup (ordinary (perturbed t) B) = t ∧ t + (4553 - P) ≤ sSup (values (perturbed t) B) := by
   have pe : sSup (ordinary A B) = P := rfl
   constructor
   · rw [perturbed,translate_opt,pe,trB]; ring
   · have e := le_csSup (bounded (perturbed t) B) (on_lift A B ((t-P)/6) witness)
     rw [trB] at e
-    linarith only [e,upper]
+    linarith only [e]
 
 theorem no_constant (γ : ℝ) (hγ : 0 < γ) :
     ∃ t : ℝ, 0 < sSup (ordinary (perturbed t) B) ∧
       sSup (ordinary (perturbed t) B) / sSup (values (perturbed t) B) < γ := by
-  obtain ⟨h,k⟩ := translated_gap (γ/2)
-  refine ⟨γ/2,?_,?_⟩
-  · rw [h]; positivity
-  · apply (div_lt_iff₀ (by linarith only [k,hγ] : 0 < sSup (values (perturbed (γ/2)) B))).mpr
-    linarith only [h,hγ,mul_le_mul_of_nonneg_left k hγ.le,sq_nonneg γ]
+  let gap := 4553 - P
+  have hg : 0 < gap := sub_pos.mpr upper
+  let t := γ * gap
+  have ht : 0 < t := mul_pos hγ hg
+  obtain ⟨h,k⟩ := translated_gap t
+  refine ⟨t,?_,?_⟩
+  · exact h.symm ▸ ht
+  · change t + gap ≤ _ at k
+    apply (div_lt_iff₀ (lt_of_lt_of_le (add_pos ht hg) k)).mpr
+    rw [h]
+    have hmul := mul_le_mul_of_nonneg_left k hγ.le
+    have he : t = γ * gap := rfl
+    linarith only [hmul,he,mul_pos hγ ht]
 
 #print axioms translate_opt
 #print axioms translated_gap
